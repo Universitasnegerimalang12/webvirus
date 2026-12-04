@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="PERISAI — Modul Biologi tentang virus dan sistem kekebalan tubuh."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%237C1D26' d='M12 2 4 5.5v6.2c0 5.3 3.4 10.2 8 11.8 4.6-1.6 8-6.5 8-11.8V5.5z'/%3E%3C/svg%3E"
+    />
+    <title>PERISAI — Modul Biologi</title>
+
+    <!-- Google Fonts: Fraunces (Editorial Serif Hangat) & Plus Jakarta Sans (Clean UI Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="script.js"></script>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body
+    class="font-sans antialiased selection:bg-maroon-700 selection:text-white min-h-screen flex flex-col"
+  >
+    <!-- Toast Notification (Pengganti alert() yang ramah) -->
+    <div
+      id="toast-container"
+      class="fixed bottom-5 right-5 z-[100] hidden transition-all duration-300 translate-y-3 opacity-0"
+    >
+      <div
+        class="bg-terracotta-800 text-terracotta-50 border border-terracotta-600 px-4 py-3 rounded-2xl shadow-modal flex items-center gap-3 max-w-sm"
+      >
+        <span
+          class="w-7 h-7 rounded-xl bg-maroon-600 text-white flex items-center justify-center shrink-0"
+        >
+          <svg
+            class="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M5 13l4 4L19 7"
+            ></path>
+          </svg>
+        </span>
+        <p
+          id="toast-text"
+          class="text-xs sm:text-sm font-medium leading-snug"
+        ></p>
+      </div>
+    </div>
+
+    <!-- =========================================================================
+         HALAMAN 1: HALAMAN MASUK (LANDING SCREEN PENUH LAYAR)
+    ========================================================================== -->
+    <section
+      id="landing-screen"
+      class="min-h-screen flex flex-col justify-between px-4 sm:px-8 py-5 sm:py-7 relative overflow-hidden"
+    >
+      <!-- Aksen Latar Organik -->
+      <div
+        class="pointer-events-none absolute -top-28 -right-24 w-96 h-96 rounded-full bg-maroon-600/10 blur-3xl"
+      ></div>
+      <div
+        class="pointer-events-none absolute -bottom-28 -left-24 w-96 h-96 rounded-full bg-terracotta-500/15 blur-3xl"
+      ></div>
+
+      <!-- Baris Atas Identitas Modul -->
+      <header class="max-w-6xl w-full mx-auto flex items-center gap-3 z-10">
+        <div
+          class="inline-flex items-center gap-2.5 text-terracotta-800 px-1 py-2"
+        >
+          <span
+            class="w-2.5 h-2.5 rounded-full bg-maroon-700 animate-pulse"
+          ></span>
+          <span class="text-xs sm:text-sm font-semibold text-terracotta-800"
+            >Modul Biologi • Fase E</span
+          >
+        </div>
+      </header>
+
+      <!-- Kartu Utama Halaman Depan -->
+      <main class="max-w-6xl w-full mx-auto my-auto py-4 sm:py-6 z-10">
+        <div
+          class="bg-white/90 backdrop-blur-md border border-terracotta-200/80 rounded-[1.75rem] px-5 sm:px-8 lg:px-10 py-7 sm:py-9 shadow-[0_24px_70px_-38px_rgba(74,44,35,0.28)] relative overflow-hidden"
+        >
+          <div
+            class="pointer-events-none absolute -right-16 -top-20 w-72 h-72 rounded-full border border-maroon-100"
+          ></div>
+          <div
+            class="pointer-events-none absolute -right-8 -top-12 w-56 h-56 rounded-full border border-terracotta-200/70"
+          ></div>
+
+          <div
+            class="grid grid-cols-1 lg:grid-cols-[0.82fr_1.18fr] gap-7 lg:gap-12 items-center"
+          >
+            <!-- Visual Identitas -->
+            <div class="flex items-center justify-center lg:justify-end">
+              <div
+                class="relative w-56 h-56 sm:w-64 sm:h-64 lg:w-72 lg:h-72 flex items-center justify-center"
+              >
+                <div
+                  class="absolute inset-2 rounded-[2.5rem] bg-gradient-to-br from-maroon-100/70 via-terracotta-100/60 to-white rotate-3"
+                ></div>
+                <div
+                  class="absolute inset-7 rounded-[2rem] border border-white/90 -rotate-3"
+                ></div>
+                <img
+                  src="Logodewi.jpg"
+                  alt="Logo Dewi"
+                  class="w-44 h-44 sm:w-52 sm:h-52 lg:w-56 lg:h-56 relative z-10 object-cover rounded-[2rem] drop-shadow-[0_18px_24px_rgba(74,44,35,0.16)]"
+                />
+              </div>
+            </div>
+
+            <!-- Teks Utama & Tombol Masuk -->
+            <div class="text-center lg:text-left">
+              <p
+                class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.24em] text-maroon-700 mb-3"
+              >
+                Virus &amp; Sistem Kekebalan Tubuh
+              </p>
+
+              <h1
+                class="font-serif text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-[-0.04em] text-maroon-800 leading-[0.95] mb-7"
+              >
+                PERISAI
+              </h1>
+
+              <!-- Tombol Masuk -->
+              <div
+                class="flex flex-col sm:flex-row items-center lg:items-center justify-center lg:justify-start gap-3"
+              >
+                <button
+                  id="btn-masuk"
+                  onclick="openDashboardHub()"
+                  class="group inline-flex items-center justify-center gap-3 bg-maroon-700 hover:bg-maroon-800 text-white font-bold text-base px-8 py-3.5 rounded-xl shadow-[0_12px_24px_-12px_rgba(124,29,38,0.65)] transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer w-full sm:w-auto"
+                >
+                  <span>Masuk</span>
+                  <svg
+                    class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M13 7l5 5m0 0l-5 5m5-5H6"
+                    ></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Footer Ringkas Halaman Depan -->
+      <footer
+        class="max-w-6xl w-full mx-auto text-center text-xs text-terracotta-700/80 z-10"
+      >
+        Pendidikan Biologi &bull; Universitas Negeri Malang &bull; 2026
+      </footer>
+    </section>
+
+    <!-- =========================================================================
+         HALAMAN 2: INTERACTIVE HUB (BENTO-STYLE GRID + SEMUA FITUR POP-UP)
+    ========================================================================== -->
+    <div id="dashboard-hub" class="hidden min-h-screen flex-col">
+      <!-- Header Ringkas Hub -->
+      <header
+        class="sticky top-0 z-30 bg-terracotta-50/90 backdrop-blur-md border-b border-terracotta-200/90"
+      >
+        <div
+          class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3"
+        >
+          <!-- Brand PERISAI -->
+          <div class="flex items-center gap-3">
+            <div
+              class="w-14 h-14 rounded-2xl bg-gradient-to-br from-maroon-700 to-terracotta-800 text-white flex items-center justify-center shadow-sm overflow-hidden"
+            >
+              <img
+                src="Logodewi.jpg"
+                alt="Logo Dewi"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div>
+              <span
+                class="font-serif font-bold text-xl text-maroon-800 tracking-tight block leading-none"
+                >PERISAI</span
+              >
+              <span class="text-[11px] font-medium text-terracotta-700"
+                >Pusat Eksplorasi Materi HPV &bull; Fase E</span
+              >
+            </div>
+          </div>
+
+          <!-- Tombol Kembali -->
+          <div class="flex items-center gap-2.5 sm:gap-3">
+            <button
+              onclick="backToLanding()"
+              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-terracotta-800 bg-terracotta-100 hover:bg-maroon-50 hover:text-maroon-700 border border-terracotta-200 hover:border-maroon-200 px-3.5 py-2 rounded-xl transition-colors cursor-pointer"
+            >
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M10 19l-7-7m0 0l7-7m-7 7h18"
+                ></path>
+              </svg>
+              <span class="hidden sm:inline">Halaman Depan</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Konten Utama Bento Grid -->
+      <main
+        class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-10 flex flex-col justify-center"
+      >
+        <!-- BENTO-STYLE ORGANIC GRID (7 KARTU INTERAKTIF) -->
+        <div
+          id="bento-grid"
+          class="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-4 sm:gap-5"
+        >
+          <!-- Dirender secara dinamis melalui JavaScript agar status 'Sudah Dibuka' langsung terbarui -->
+        </div>
+      </main>
+
+      <!-- Footer Hub -->
+      <footer
+        class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 border-t border-terracotta-200/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-terracotta-700"
+      >
+        <span
+          ><strong>PERISAI</strong> &mdash; Modul Ajar Biologi SMA Fase E (Virus
+          &amp; HPV)</span
+        >
+        <span
+          >Pendidikan Biologi &bull; Universitas Negeri Malang &bull; 2026</span
+        >
+      </footer>
+    </div>
+
+    <!-- =========================================================================
+         POP-UP MODAL UTAMA (UNIVERSAL INTERACTIVE MODAL CONTAINER)
+    ========================================================================== -->
+    <div
+      id="feature-modal-overlay"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-terracotta-900/65 backdrop-blur-md transition-opacity duration-300"
+      onclick="handleBackdropClick(event)"
+    >
+      <div
+        id="feature-modal-box"
+        class="bg-terracotta-50 border-2 border-terracotta-200 rounded-[2rem] w-full max-w-4xl max-h-[90vh] flex flex-col shadow-modal overflow-hidden modal-pop-in"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+      >
+        <!-- Header Modal dengan Warna Aksen Merah Maroon & Coklat Hangat -->
+        <div
+          id="modal-header"
+          class="bg-gradient-to-r from-maroon-800 via-maroon-700 to-terracotta-800 px-5 sm:px-8 py-5 text-white flex items-center justify-between gap-4 shrink-0"
+        >
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div
+              id="modal-header-icon"
+              class="w-11 h-11 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0"
+            >
+              <!-- Ikon dinamis -->
+            </div>
+            <div class="min-w-0">
+              <span
+                id="modal-step-badge"
+                class="inline-block text-[11px] font-bold uppercase tracking-widest text-maroon-200"
+              >
+                Fitur 01 dari 07
+              </span>
+              <h3
+                id="modal-title"
+                class="font-serif text-xl sm:text-2xl font-bold truncate"
+              >
+                Judul Fitur
+              </h3>
+            </div>
+          </div>
+
+          <!-- Tombol Tutup X yang Jelas -->
+          <button
+            onclick="closeFeatureModal()"
+            aria-label="Tutup Pop-Up"
+            class="w-10 h-10 rounded-2xl bg-white/15 hover:bg-white hover:text-maroon-800 text-white border border-white/25 flex items-center justify-center transition-all duration-200 cursor-pointer shrink-0"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M6 18L18 6M6 6l12 12"
+              ></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Area Konten Pop-Up (Nyaman di-scroll) -->
+        <div
+          id="modal-body"
+          class="flex-1 overflow-y-auto warm-scroll p-5 sm:p-8 space-y-6"
+        >
+          <!-- Konten fitur akan dirender di sini -->
+        </div>
+
+        <!-- Footer Modal dengan Navigasi Fitur Sebelumnya / Berikutnya -->
+        <div
+          class="bg-terracotta-100/95 border-t border-terracotta-200 px-5 sm:px-8 py-4 flex items-center justify-between gap-3 shrink-0"
+        >
+          <button
+            id="btn-prev-feature"
+            onclick="navigateFeature(-1)"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-terracotta-200/70 text-terracotta-800 border border-terracotta-300 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M15 19l-7-7 7-7"
+              ></path>
+            </svg>
+            <span class="truncate max-w-[6.5rem] sm:max-w-[13rem]"
+              >Fitur Sebelumnya</span
+            >
+          </button>
+
+          <span
+            id="modal-footer-hint"
+            class="hidden md:inline-block text-xs font-medium text-terracotta-700"
+          >
+            Tekan
+            <kbd
+              class="px-1.5 py-0.5 bg-white border border-terracotta-300 rounded text-[11px]"
+              >ESC</kbd
+            >
+            untuk menutup
+          </span>
+
+          <button
+            id="btn-next-feature"
+            onclick="navigateFeature(1)"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-maroon-700 hover:bg-maroon-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors cursor-pointer"
+          >
+            <span class="truncate max-w-[6.5rem] sm:max-w-[13rem]"
+              >Fitur Berikutnya</span
+            >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9 5l7 7-7 7"
+              ></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================================
+         JAVASCRIPT DATA & INTERAKSI LENGKAP
+    ========================================================================== -->
+  </body>
+</html>

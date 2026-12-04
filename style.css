@@ -1,0 +1,108 @@
+/* Tekstur kertas hangat & latar organik */
+        body {
+            background-color: #FAF3EE;
+            color: #331D17;
+            background-image:
+                radial-gradient(at 12% 15%, rgba(158, 42, 51, 0.08) 0px, transparent 50%),
+                radial-gradient(at 88% 85%, rgba(110, 66, 52, 0.10) 0px, transparent 50%),
+                radial-gradient(rgba(74, 44, 35, 0.06) 1px, transparent 0);
+            background-size: 100% 100%, 100% 100%, 22px 22px;
+        }
+
+        /* Animasi melayang organik untuk ilustrasi perisai */
+        @keyframes organicFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-9px) rotate(1.5deg); }
+        }
+        .animate-organic-float {
+            animation: organicFloat 5.5s ease-in-out infinite;
+        }
+
+        @keyframes pulseHalo {
+            0%, 100% { transform: scale(1); opacity: 0.45; }
+            50% { transform: scale(1.06); opacity: 0.2; }
+        }
+        .animate-halo {
+            animation: pulseHalo 4s ease-in-out infinite;
+        }
+
+        /* Animasi masuk halaman & pop-up modal */
+        @keyframes screenReveal {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .screen-reveal {
+            animation: screenReveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes modalPopIn {
+            from { opacity: 0; transform: scale(0.93) translateY(18px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-pop-in {
+            animation: modalPopIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Custom scrollbar hangat di dalam modal */
+        .warm-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+        .warm-scroll::-webkit-scrollbar-track {
+            background: #F3E5DC;
+            border-radius: 999px;
+        }
+        .warm-scroll::-webkit-scrollbar-thumb {
+            background: #C28562;
+            border-radius: 999px;
+        }
+        .warm-scroll::-webkit-scrollbar-thumb:hover {
+            background: #9E2A33;
+        }
+
+        /* Kartu Bento Tactile */
+        .bento-card {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+        .bento-card:hover {
+            transform: translateY(-5px);
+        }
+
+/* ===== Penyempurnaan ===== */
+html { scroll-behavior: smooth; }
+:focus-visible { outline: 3px solid #C94150; outline-offset: 3px; }
+button, a { -webkit-tap-highlight-color: transparent; }
+h1, h2, h3, h4 { text-wrap: balance; }
+#landing-screen {
+    background-color: #FAF3EE;
+    background-image:
+        linear-gradient(rgba(250, 243, 238, 0.24), rgba(250, 243, 238, 0.34)),
+        url("BC1.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+#dashboard-hub {
+    background-color: #FAF3EE;
+    background-image:
+        linear-gradient(rgba(250, 243, 238, 0.58), rgba(250, 243, 238, 0.68)),
+        url("BC2.jpeg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+@media (max-width: 767px) {
+    #landing-screen, #dashboard-hub { background-attachment: scroll; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+/* Cetak E-LKPD utuh, tidak terpotong tinggi pop-up */
+@media print {
+    #landing-screen, #dashboard-hub, #toast-container { display: none !important; }
+    #feature-modal-overlay { position: static !important; display: block !important; background: none !important; padding: 0 !important; backdrop-filter: none !important; }
+    #feature-modal-box { max-height: none !important; overflow: visible !important; border: 0 !important; box-shadow: none !important; animation: none !important; }
+    #modal-body { overflow: visible !important; padding: 0 !important; }
+    textarea, input { border: 1px solid #999 !important; background: #fff !important; }
+}
